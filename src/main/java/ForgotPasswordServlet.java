@@ -1,8 +1,8 @@
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import com.plutus.DatabaseConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -23,9 +23,7 @@ public class ForgotPasswordServlet extends HttpServlet {
         }
 
         try {
-            // Database connection
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/Banking", "root", "Jan2006");
+            Connection conn = DatabaseConfig.getConnection();
 
             // Query to check email and account number
             String query = "SELECT * FROM users WHERE email = ? AND account_no = ?";

@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.sql.*;
+import com.plutus.DatabaseConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -11,11 +12,6 @@ public class AdminLoanServlet extends HttpServlet {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	// Database credentials
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006";
-
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         // Get loan ID and action (accept/reject)
         String action = request.getParameter("action");
@@ -25,9 +21,7 @@ public class AdminLoanServlet extends HttpServlet {
         PreparedStatement pstmt = null;
 
         try {
-            // Load MySQL JDBC Driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            conn = DatabaseConfig.getConnection();
 
             // Update loan status based on action
             String sql = "UPDATE loans SET status = ? WHERE loan_id = ?";

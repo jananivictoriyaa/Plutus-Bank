@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="com.plutus.DatabaseConfig" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -110,17 +111,12 @@
         <h2>Admin - Loan Applications</h2>
 
         <%
-            String DB_URL = "jdbc:mysql://localhost:3306/banking";
-            String DB_USER = "root";
-            String DB_PASSWORD = "Jan2006";
             Connection conn = null;
             PreparedStatement stmt = null;
             ResultSet rs = null;
 
             try {
-                // Load MySQL JDBC Driver
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+                conn = DatabaseConfig.getConnection();
 
                 // Get all pending loans
                 String sql = "SELECT loan_id, account_no, loan_type, amount, interest_rate, tenure FROM loans WHERE status = 'Pending'";

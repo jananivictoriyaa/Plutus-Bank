@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.sql.*;
+import com.plutus.DatabaseConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -52,8 +53,7 @@ public class FundTransferServlet extends HttpServlet {
         ResultSet rs = null;
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/Banking", "root", "Jan2006");
+            conn = DatabaseConfig.getConnection();
             conn.setAutoCommit(false);
 
             // Check if receiver exists

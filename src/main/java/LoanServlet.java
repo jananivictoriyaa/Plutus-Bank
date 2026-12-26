@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.sql.*;
+import com.plutus.DatabaseConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -8,11 +9,6 @@ import jakarta.servlet.http.*;
 public class LoanServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
-
-    // Database credentials
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006";
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         // Get session without creating a new one
@@ -32,10 +28,7 @@ public class LoanServlet extends HttpServlet {
             double interestRate = Double.parseDouble(request.getParameter("interest_rate"));
             int tenure = Integer.parseInt(request.getParameter("tenure"));
 
-            // Load JDBC driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
+            try (Connection conn = DatabaseConfig.getConnection()) {
 
                 // Step 1: Check for existing accepted loan
                 String checkQuery = "SELECT COUNT(*) FROM loans WHERE account_no = ? AND status = 'Accepted'";

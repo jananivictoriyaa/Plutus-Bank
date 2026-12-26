@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.sql.*;
+import com.plutus.DatabaseConfig;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -8,15 +9,6 @@ import jakarta.servlet.http.*;
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
-    // Database credentials
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006";
-
-    // Admin credentials
-    private static final String ADMIN_EMAIL = "plutusbank@gmail.com";
-    private static final String ADMIN_PASSWORD = "123456";
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -48,18 +40,15 @@ public class LoginServlet extends HttpServlet {
     }
 
     private boolean isAdmin(String email, String password) {
-        return ADMIN_EMAIL.equals(email) && ADMIN_PASSWORD.equals(password);
+        return DatabaseConfig.getAdminEmail().equals(email)
+            && DatabaseConfig.getAdminPassword().equals(password);
     }
 
     private boolean validateUser(String email, String password, HttpServletRequest request) {
         boolean isValid = false;
 
         try {
-            // Load JDBC driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            System.out.println("Driver loaded successfully");
-
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            try (Connection conn = DatabaseConfig.getConnection();
                  PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users WHERE email=? AND password=?")) {
 
                 System.out.println("Connected to database");

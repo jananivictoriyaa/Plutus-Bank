@@ -1,7 +1,7 @@
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import com.plutus.DatabaseConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,11 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/ResetPasswordServlet")
 public class ResetPasswordServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
-    // Database connection details
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006"; // Replace with your DB password
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -50,11 +45,7 @@ public class ResetPasswordServlet extends HttpServlet {
         boolean isUpdated = false;
 
         try {
-            // Load MySQL JDBC Driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-
-            // Establish database connection
-            conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            conn = DatabaseConfig.getConnection();
 
             // SQL query to update password
             String sql = "UPDATE users SET password = ? WHERE email = ?";

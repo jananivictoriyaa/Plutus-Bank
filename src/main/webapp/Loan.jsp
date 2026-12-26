@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="com.plutus.DatabaseConfig" %>
 <%
     Integer accountNoObj = (Integer) session.getAttribute("account_no");
     if (accountNoObj == null) {
@@ -9,11 +10,6 @@
 
     int accountNo = accountNoObj;
     String fullName = "";
-
-    // DB credentials
-    String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    String DB_USER = "root";
-    String DB_PASSWORD = "Jan2006";
 
     Connection conn = null;
     PreparedStatement stmt = null;
@@ -27,11 +23,10 @@
     String status = "N/A";
 
     try {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        conn = DatabaseConfig.getConnection();
 
         // Get user full name
-        String sqlName = "SELECT name FROM account WHERE account_no = ?";
+        String sqlName = "SELECT name FROM users WHERE account_no = ?";
         stmt = conn.prepareStatement(sqlName);
         stmt.setInt(1, accountNo);
         rs = stmt.executeQuery();

@@ -1,10 +1,10 @@
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Random;
+import com.plutus.DatabaseConfig;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -15,11 +15,6 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/RegistrationServlet")
 public class RegistrationServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
-    // Database credentials
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006";
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -36,11 +31,7 @@ public class RegistrationServlet extends HttpServlet {
         PreparedStatement stmt = null;
 
         try {
-            // Load JDBC driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-
-            // Connect to database
-            conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            conn = DatabaseConfig.getConnection();
 
             // Check if email already exists
             if (isEmailExists(conn, email)) {

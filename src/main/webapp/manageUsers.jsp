@@ -1,4 +1,5 @@
 <%@ page import="java.sql.*, java.util.*" %>
+<%@ page import="com.plutus.DatabaseConfig" %>
 <%@ page session="true" %>
 <%
     String role = (String) session.getAttribute("user");
@@ -127,8 +128,7 @@
         </tr>
 <%
     try {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/Banking", "root", "Jan2006");
+        conn = DatabaseConfig.getConnection();
 
         String sql = "SELECT account_no, name, email, balance FROM users";
         ps = conn.prepareStatement(sql);

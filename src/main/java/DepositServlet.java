@@ -1,8 +1,8 @@
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import com.plutus.DatabaseConfig;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -14,10 +14,6 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/DepositServlet")
 public class DepositServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "Jan2006";
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -43,9 +39,7 @@ public class DepositServlet extends HttpServlet {
                 return;
             }
 
-            // Load JDBC driver and connect to DB
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
+            try (Connection conn = DatabaseConfig.getConnection()) {
 
                 // Fetch current balance and minimal balance
                 String fetchQuery = "SELECT balance, minimal_balance FROM users WHERE account_no = ?";

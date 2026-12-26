@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="com.plutus.DatabaseConfig" %>
 
 <%
     HttpSession sessionObj = request.getSession(false);
@@ -19,8 +20,7 @@
     double balance = 0.0;
 
     try {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/Banking", "root", "Jan2006");
+        Connection con = DatabaseConfig.getConnection();
 
         PreparedStatement ps = con.prepareStatement("SELECT balance FROM users WHERE account_no = ?");
         ps.setInt(1, accountNo);

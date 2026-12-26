@@ -3,6 +3,7 @@
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
+<%@ page import="com.plutus.DatabaseConfig" %>
 
 <%
     HttpSession sessionObj = request.getSession(false);
@@ -15,10 +16,6 @@
     String fullName = (sessionObj.getAttribute("fullName") != null)
                       ? sessionObj.getAttribute("fullName").toString()
                       : "User";
-
-    String DB_URL = "jdbc:mysql://localhost:3306/Banking";
-    String DB_USER = "root";
-    String DB_PASSWORD = "Jan2006";
 
     Connection conn = null;
     PreparedStatement stmt = null;
@@ -146,8 +143,7 @@
         <tbody>
         <%
             try {
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+                conn = DatabaseConfig.getConnection();
 
                 String transactionSql = 
                 	    "SELECT ft.transfer_date, ft.receiver_accno, u.name AS receiver_name, ft.transfer_amt " +

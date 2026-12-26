@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: plutus-bank
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /Sign-in.jsp
+    envVars:
+      - key: DB_URL
+        value: jdbc:h2:file:/tmp/plutus-bank;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+      - key: DB_USER
+        value: sa
+      - key: DB_PASSWORD
+        value: ""
+      - key: ADMIN_EMAIL
+        value: plutusbank@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
